@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DOM Navigation</title>
+    </head>
+    <body>
+        <ul id="fruits">
+            <li id="mango">Mango</li>
+            <li id="banana">Banana</li>
+            <li id="orange">Orange</li>
+        </ul>
+
+        <ul id="Vegetables">
+            <li id="potato">Potato</li>
+            <li id="carrot">Carrot</li>
+            <li id="brinjal">Brinjal</li>
+        </ul>
+
+        <ul id="Desserts">
+            <li>Cake</li>
+            <li>Ice cream</li>
+            <li>Pie</li>
+        </ul>
+        <script>
+            //First Child
+            const element=document.getElementById('fruits');
+            const firstChild=element.firstElementChild;
+            firstChild.style.backgroundColor='yellow';
+
+            //First Child in all ul 
+            const ulelements=document.querySelectorAll('ul');
+            ulelements.forEach(ulelement=>{const firstChild1=ulelement.firstElementChild;
+                firstChild1.style.backgroundColor='lightpink';
+            });
+
+            //Last Child
+            const element1=document.getElementById('fruits');
+            const lastChild=element1.lastElementChild;
+            lastChild.style.backgroundColor='yellow';
+
+            //Last Child in all ul
+            const ulelements1=document.querySelectorAll('ul');
+            ulelements1.forEach(ulelement=>{
+                const lastChild1=ulelement.lastElementChild;
+                lastChild1.style.backgroundColor='lightgreen';
+            })
+
+            //Next element Sibling
+            const sibling=document.getElementById('mango');
+            const nextSibling=sibling.nextElementSibling;
+            nextSibling.style.backgroundColor='lightblue';
+
+            //previous element sibling
+            const sibling1=document.getElementById('brinjal');
+            const previousSibling=sibling1.previousElementSibling;
+            previousSibling.style.backgroundColor='lightblue';
+
+            //Parent Element
+            const element2=document.getElementById('carrot');
+            const parent=element2.parentElement;
+            parent.style.backgroundColor='yellow';
+
+            //Child Element
+            const element3=document.getElementById('Desserts');
+            const child=element3.children;
+            console.log(child);
+            Array.from(child).forEach(child1=>{
+                child1.style.textAlign='center';
+            })
+        </script>
+    </body>
+</html>

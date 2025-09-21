@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Mouse Events</title>
+        <style>
+            #box{
+                background-color: lightgreen;
+                width: 300px;
+                height: 300px;
+                font-size: 4.5rem;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+                text-align: center;
+            }
+
+            #mybutton{
+                margin-top: 20px;
+                background-color: blueviolet;
+                color: white;
+                border:none;
+                border-radius: 18px;
+                height:30px;
+                width:90px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="box">
+            Click Me
+        </div>
+        <button id="mybutton">Click mee</button>
+        <script>
+            //click property
+            const box=document.getElementById('box');
+            box.addEventListener('click',()=>{
+                box.style.backgroundColor='lightpink';
+                box.textContent='You have Clicked';
+            })
+            
+            //Mouse over property
+            box.addEventListener('mouseover',()=>{
+                box.style.backgroundColor='lightblue';
+                box.textContent='Hii Supriya';
+            })
+
+            //Mouse out property
+            box.addEventListener('mouseout',()=>{
+                box.style.backgroundColor='lightgreen';
+                box.textContent='Click me';
+            })
+
+            const button=document.getElementById('mybutton');
+            button.addEventListener('mouseover',()=>{
+                button.style.backgroundColor='lightblue';
+                button.textContent='Hii Supriya';
+            })
+
+            button.addEventListener('mouseout',()=>{
+                button.style.backgroundColor='violet';
+                button.textContent='Click me';
+            })
+        </script>
+    </body>
+</html>

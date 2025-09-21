@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Hide and Show of Html</title>
+        <style>
+           #hidebtn{
+            margin-top: 20px;
+             background-color: aqua;
+             border:3px solid black;
+             width:90px;
+             height:40px;
+             font-size: 2rem;;
+           }
+
+           #hidebtn2{
+            margin-top: 20px;
+             background-color: aqua;
+             border:3px solid black;
+             width:95px;
+             height:40px;
+             font-size: 2rem;;
+           }
+        </style>
+    </head>
+    <body>
+        <img id='myimg' src="image.jpg" width="400px">
+        <img id='myimg1' src="image.jpg" width="400px"><br>
+        <button id="hidebtn">Hide</button>
+        <button id="hidebtn2">Hide1</button>
+        <script>
+
+            //Example 1
+            const button=document.getElementById('hidebtn');
+            const img=document.getElementById('myimg');
+            button.addEventListener('click',event=>{
+                if(img.style.display==='none'){
+                    img.style.display='block';
+                    button.textContent='Hide';
+                }
+                else{
+                    img.style.display='none';
+                    button.textContent='Show';
+                }
+            });
+
+            //Example2
+            const button1=document.getElementById('hidebtn2');
+            const img1=document.getElementById('myimg1');
+            button1.addEventListener('click',event=>{
+                if(img1.style.visibility==='hidden'){
+                    img1.style.visibility='visible';
+                    button1.textContent='Hide';
+                }
+                else{
+                    img1.style.visibility='hidden';
+                    button1.textContent='Show';
+                }
+            });
+        </script>
+    </body>
+</html>

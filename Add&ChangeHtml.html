@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add & Change HTML</title>
+        <style>
+            .box{
+                border:3px solid black;
+                width: 100%;
+                height:125px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div id="box1" class="box">
+            <p>Box1</p>
+        </div>
+        <div id="box2" class="box">
+            <p>Box2</p>
+        </div><div id="box1" class="box">
+            <p>Box1</p>
+        </div>
+        <div id="box3" class="box">
+            <p>Box3</p>
+        </div>
+        <div id="box4" class="box">
+            <p>Box4</p>
+        </div>
+
+        <ol id="Frontend">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+        </ol>
+
+        <script>
+            //append in the body
+            const newH1=document.createElement('h1');
+            newH1.textContent='I Like pizza!';
+            document.body.append(newH1);
+            newH1.id='myH1';
+            newH1.style.color='tomato';
+            newH1.style.textAlign='center';
+
+            //prepand in the body
+            const newH2=document.createElement('h1');
+            newH2.textContent='Prepend Method';
+            document.body.prepend(newH2);
+            newH2.style.color='tomato';
+            newH2.style.textAlign='center';
+
+            //in the box1 element(append)
+            const newH3=document.createElement('h1');
+            newH3.textContent='in box1';
+            document.getElementById('box1').append(newH3);
+            newH3.style.color='tomato';
+            newH3.style.textAlign='center';
+
+            //In the box2 element(prepand)
+            const newH4=document.createElement('h1');
+            newH4.textContent='in box2';
+            const box2=document.getElementById('box2');
+            document.body.insertBefore(newH4,box2);
+            newH4.style.color='tomato';
+            newH4.style.textAlign='center';
+
+            //Select based on class
+            const newH5=document.createElement('h1');
+            newH5.textContent='in all boxes';
+            const boxes=document.querySelectorAll('.box');
+            document.body.insertBefore(newH5,boxes[2]);
+
+            //Removing HTML element
+            document.body.removeChild(newH1);
+
+            //Removing element that is present in box1
+            document.getElementById('box1').removeChild(newH3);
+
+            //Using orderlist
+            const newItem=document.createElement('li');
+            newItem.textContent='Express';
+            document.getElementById('Frontend').append(newItem);
+            
+            const newItem1=document.createElement('li');
+            newItem1.textContent='Vue';
+            document.getElementById('Frontend').prepend(newItem1);
+        </script>
+    </body>
+</html>

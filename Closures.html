@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Closures</title>
+    </head>
+    <body>
+        <script>
+            //Example 1
+            function outer(){
+                let message='Hello';
+                function inner(){
+                    console.log(message);
+                }
+                inner();
+            }
+            message='GoodBye'
+            outer();
+
+            //Example 2
+            function createCounter(){
+                let count=0;
+                function increment(){
+                    count++;
+                    console.log(`count increased to ${count}`);
+                }
+                return {increment};
+            }
+            const counter=createCounter();
+            counter.increment();
+            counter.increment();
+            counter.increment();
+        </script>
+    </body>
+</html>

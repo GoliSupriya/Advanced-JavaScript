@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Nested Objects</title>
+    </head>
+    <body>
+        <script>
+            //Example 1
+            const person={
+                name:'supriya',
+                age:30,
+                isStudent:true,
+                hobbies:['readsing','cooking','playing'],
+                address:{
+                    street:"6-90",
+                    country:"India"
+                }
+            }
+            console.log(person.name);
+            console.log(person.age);
+            console.log(person.isStudent);
+            console.log(person.hobbies);
+            console.log(person.address.street);
+
+            //Example 2
+            class Person{
+                constructor(name,age,...address){
+                    this.name=name;
+                    this.age=age;
+                    this.address=new Address(...address)
+                }
+            }
+            class Address{
+                constructor(street,city,country){
+                    this.street=street;
+                    this.city=city;
+                    this.country=country;
+                }
+            }
+
+            const person1=new Person('supriya',21,'124 conch st.','Bank road','International');
+            console.log(person1);
+            console.log(person1.address.street);
+        </script>
+    </body>
+</html>

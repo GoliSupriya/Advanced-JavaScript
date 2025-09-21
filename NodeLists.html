@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Node Lists</title>
+        <style>
+           .mybtn{
+              font-size: 4rem;
+              margin:10px;
+              border:none;
+              border-radius: 18px;
+              background-color: bisque;
+              padding:10px 15px;
+           }
+        </style>
+    </head>
+    <body>
+        <button class="mybtn">Button 1</button><br>
+        <button class="mybtn">Button 2</button><br>
+        <button class="mybtn">Button 3</button><br>
+        <button class="mybtn">Button 4</button>
+        <script>
+
+            //Adding an ELement
+            const newButton=document.createElement('button');
+            newButton.textContent='Button 5';
+            newButton.classList='mybtn';
+            document.body.appendChild(newButton);
+
+            buttons1=document.querySelectorAll('mybtn');
+            console.log(buttons1);
+            let buttons=document.querySelectorAll('.mybtn');
+            console.log(buttons);
+
+            //Add HTML and CSS properties
+            buttons.forEach(button=>{
+                button.style.backgroundColor='lightgreen';
+                button.textContent+=" *";
+            });
+
+            //Add Event Listeners
+            /*buttons.forEach(button=>{
+                button.addEventListener('click',event=>{
+                    button.style.backgroundColor='lightpink';
+                    button.textContent='Clicked';
+                });
+            });*/
+
+            //Mouse Over
+            buttons.forEach(button=>{
+                button.addEventListener('mouseover',event=>{
+                    button.style.backgroundColor='lightBlue';
+                });
+            });
+
+            //Mouse Out
+            buttons.forEach(button=>{
+                button.addEventListener('mouseout',event=>{
+                    button.style.forEach='lightgreen';
+                });
+            });
+
+            //Remove an element
+            buttons.forEach(button=>{
+                button.addEventListener('click',event=>{
+                    event.target.remove();
+                    buttons=document.querySelectorAll('.mybtn');
+                    console.log(buttons);
+                });
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Key Events</title>
+        <style>
+            body{
+                margin: 0;
+            }
+            #box{
+                background-color: lightpink;
+                width:300px;
+                height: 300px;
+                font-size: 4.5rem;
+                justify-content: center;
+                align-items: center;
+                display: flex;
+                position: relative;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="box">
+            Key Events
+        </div>
+        <script>
+           /* document.addEventListener('keydown',event=>{
+                console.log(`${event.key}`);
+                
+            });*/
+
+            const box=document.getElementById('box');
+            const moveAmount=10;
+            let x=0;
+            let y=0;
+            document.addEventListener('keydown',event=>{
+                if(event.key.startsWith("Arrow")){
+                    switch(event.key){
+                        case 'ArrowUp':y-=moveAmount;
+                                       break;
+                        case 'ArrowDown':y+=moveAmount;
+                                       break;
+                        case 'ArrowLeft':x-=moveAmount;
+                                       break;
+                        case 'ArrowRight':x+=moveAmount;
+                                       break;
+                    }
+                    box.style.top=`${y}px`;
+                    box.style.top=`${x}px`;
+                }
+               
+            });
+
+            
+        </script>
+    </body>
+</html>

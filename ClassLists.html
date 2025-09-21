@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Class Lists</title>
+        <style>
+            #mybtn{
+                font-size: 3rem;
+                border:none;
+                border-radius: 18px;
+                background-color: aquamarine;
+                margin-top: 20px;
+                padding:10px;
+            }
+            .enabled{
+                background-color: lightblue;
+                color:black;
+            }
+            .hover{
+                box-shadow: 0 0 10px grey;
+                font-weight: bold;
+            }
+            .disabled{
+                background-color: grey;
+                color:white;
+            }
+        </style>
+    </head>
+    <body>
+        <button id="mybtn">My Button</button>
+        <script>
+            const mybutton=document.getElementById('mybtn');
+
+            //Adding class
+            mybutton.classList.add("enabled");
+
+            //Removing class
+            mybutton.classList.remove("enabled");
+
+            //mouse over
+            mybutton.addEventListener('mouseover',event=>{
+                event.target.classList.add('hover');
+            });
+
+            //mouse out
+            mybutton.addEventListener('mouseout',event=>{
+                event.target.classList.remove('hover');
+            });
+
+
+            //Replace
+            mybutton.classList.add('enabled');
+            mybutton.addEventListener('click',event=>{
+                event.target.classList.replace('enabled','disabled');
+
+            });
+
+            //contains
+            const containsProperty=mybutton.classList.contains('enabled');
+            console.log(containsProperty);
+        </script>
+    </body>
+</html>

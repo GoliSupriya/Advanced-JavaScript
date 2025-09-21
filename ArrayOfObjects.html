@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Array of Objects</title>
+    </head>
+    <body>
+        <script>
+            const fruits=[{name:'apple',color:'red',calories:95},
+                          {name:'banana',color:'yellow',calories:105},
+                          {name:'grapes',color:'green',calories:85},
+                          {name:'mango',color:'yellow',calories:115},
+                          {name:'papaya',color:'orange',calories:90}]
+
+            console.log(fruits[3].name);
+            console.log(fruits[1].calories);
+
+            fruits.push({name:'coconut',color:'white',calories:40});
+            console.log(fruits);
+
+            //fruits.splice(1,2);
+            //console.log(fruits);
+
+            //forEach
+            fruits.forEach(fruit=>console.log(fruit.name));
+
+            //Map
+            const fruitNames=fruits.map(fruit=>fruit.name);
+            console.log(fruitNames);
+            const fruitColors=fruits.map(fruit=>fruit.color);
+            console.log(fruitColors);
+
+            //Filter
+            const yellowFruits=fruits.filter(fruit=>fruit.color==='yellow');
+            console.log(yellowFruits);
+            const lowCalories=fruits.filter(fruit=>fruit.calories<100);
+            console.log(lowCalories);
+
+            //Reduce
+            const manxFruits=fruits.reduce((max,fruit)=>fruit.calories>max.calories? fruit:max);
+            console.log(manxFruits.calories);
+
+            const minFruits=fruits.reduce((min,fruit)=>fruit.calories<min.calories? fruit:min);
+            console.log(minFruits.calories);
+        </script>
+    </body>
+</html>

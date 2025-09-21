@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Destructuring</title>
+    </head>
+    <body>
+        <script>
+            //Example 1
+            let a=1;
+            let b=2;
+
+            [a,b]=[b,a];
+            console.log(a);
+            console.log(b);
+
+            //Example 2
+            const colors=['yellow','red','green','blue'];
+            [colors[0],colors[3]]=[colors[3],colors[0]];
+            console.log(colors);
+
+            //Example 3
+            const colors1=['yellow','red','green','blue'];
+            const [firstColor,sencondColor,thirdColor, ...extracolors]=colors1;
+            console.log(firstColor);
+            console.log(sencondColor);
+            console.log(thirdColor);
+            console.log(extracolors);
+
+            //Example 4
+            const person1={
+                name:'supriya',
+                age:21,
+                job:'driver'
+            }
+
+            const person2={
+                name:'priya',
+                age:20,
+                job:'writer'
+            }
+            const{name,age,job}=person2;
+            console.log(name);
+            console.log(age);
+            console.log(job);
+
+            //Example 5
+            function displayPerson({name,age,job}){
+                console.log(`Name:${name}`);
+                console.log(`Age:${age}`);
+                console.log(`Job:${job}`);
+            }
+            displayPerson(person1);
+        </script>
+    </body>
+</html>

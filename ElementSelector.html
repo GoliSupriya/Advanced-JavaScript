@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Element Selector</title>
+    </head>
+    <body>
+        <h1 id="heading">Element Selector</h1>
+        <p class="fruits">Apple</p>
+        <p class="fruits">Orange</p>
+        <p class="fruits">Banana</p>
+        <h4>Vegetables</h4>
+        <ul>
+            <li>Carrots</li>
+            <li>Potatos</li>
+            <li>Beets</li>
+        </ul>
+
+        <script>
+
+            //Using Id
+            const heading=document.getElementById('heading');
+            heading.style.backgroundColor='yellow';
+            heading.style.textAlign='center';
+
+            //Using class
+            const fruits=document.getElementsByClassName('fruits');
+            console.log(fruits);
+            fruits[0].style.backgroundColor='pink';
+            fruits[1].style.backgroundColor='lightgreen';
+            fruits[2].style.backgroundColor='lightblue';
+    
+            Array.from(fruits).forEach(fruit=>{
+                fruit.style.textAlign='center';
+            })
+
+            //Using Tag Name
+            const  h4element=document.getElementsByTagName('h4');
+            console.log(h4element);
+            h4element[0].style.backgroundColor='yellow';
+
+            const  list=document.getElementsByTagName('li');
+            Array.from(list).forEach(i=>{
+                i.style.backgroundColor='lightgreen';
+            })
+            
+           
+        </script>
+    </body>
+</html>
